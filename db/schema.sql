@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS spend_followups (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+ALTER TABLE spend_followups ENABLE ROW LEVEL SECURITY;
+
 CREATE INDEX IF NOT EXISTS spend_followups_status_due_idx ON spend_followups (status, due_date);
 CREATE INDEX IF NOT EXISTS spend_followups_category_idx ON spend_followups (category);
 
